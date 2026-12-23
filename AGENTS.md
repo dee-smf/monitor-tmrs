@@ -92,10 +92,10 @@ You are working on a codebase where precision, incremental updates, and explicit
 - All use cases implement `execute(request)` — `request` is an object (may be empty, or contain params like `{ year, detailExpenses }`).
 - Chart.js imported as ES module via CDN in `infrastructure/views/JsDelivrChartRenderer.js`.
 - **Pipeline** (in `app.js`): wrapped in `async function main()`. `HtmlModeSelectorRenderer` → callback clears containers → `DataVisualizationModeController` → `HtmlTableRenderer` + `JsDelivrChartRenderer`.
-- **Frontend computes `expenses`**: `JsonTimeSeriesRepository.load()` derives `expenses = (collection ?? 0) + (landfill ?? 0)` — the ETL outputs `collection` and `landfill` separately, not `expenses`.
+- **Frontend computes `expenses`**: `JsonTimeSeriesRepository.load()` derives `expenses = (collection ?? 0) + (transshipment ?? 0) + (sorting ?? 0) + (landfill ?? 0)` — the ETL outputs the expense subcategories separately, not `expenses`.
 - **Result column coloring**: `result` cell gets red when `<0` and blue when `>=0` (body only — headers neutral).
-- **Detail Expenses toggle**: `RequestModel.detailExpenses` (boolean, default `false`). When unchecked, shows `Receitas`, `Despesas`, `Resultado`. When checked, shows `Receitas`, `Coleta`, `Aterro`, `Resultado`. `FilterFieldsByDetailOperation` runs after `ResultOperation` but before aggregation. Data cached in `JsonTimeSeriesRepository` for instant toggle.
-- **Chart stacked bars**: When detail ON, `collection` and `landfill` stack together; `revenues` is standalone. When detail OFF, `revenues` and `expenses` are side-by-side bars.
+- **Detail Expenses toggle**: `RequestModel.detailExpenses` (boolean, default `false`). When unchecked, shows `Receitas`, `Despesas`, `Resultado`. When checked, shows `Receitas`, `Coleta`, `Transbordo`, `Triagem`, `Aterro`, `Resultado`. `FilterFieldsByDetailOperation` runs after `ResultOperation` but before aggregation. Data cached in `JsonTimeSeriesRepository` for instant toggle.
+- **Chart stacked bars**: When detail ON, `collection`, `transshipment`, `sorting`, and `landfill` stack together; `revenues` is standalone. When detail OFF, `revenues` and `expenses` are side-by-side bars.
 
 ### Frontend — ABERTO/FECHADO Status Badge
 - `JsonRveSentRepository` (`infrastructure/repositories/JsonRveSentRepository.js`) reads `docs/data/rveSentTimeSeries.json`, returns the first row's `period` via `lastReportedPeriod()`.

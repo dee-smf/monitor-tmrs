@@ -2,7 +2,7 @@ import { DataOperation } from '../../domain/DataOperation.js';
 import { TimeSeries } from '../../domain/TimeSeries.js';
 
 const DETAIL_OFF_KEYS = ['period', 'revenues', 'expenses', 'result'];
-const DETAIL_ON_KEYS = ['period', 'revenues', 'collection', 'landfill', 'result'];
+const DETAIL_ON_KEYS = ['period', 'revenues', 'collection', 'transshipment', 'sorting', 'landfill', 'result'];
 
 export class FilterFieldsByDetailOperation extends DataOperation {
   constructor(detailExpenses) {

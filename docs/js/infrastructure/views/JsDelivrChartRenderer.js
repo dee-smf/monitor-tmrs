@@ -28,9 +28,22 @@ export class JsDelivrChartRenderer extends ChartPresenter {
 
     if (detailExpenses) {
       stacked = true;
-      const colorMap = { revenues: '#2ecc71', collection: '#e74c3c', landfill: '#c0392b', result: '#3498db' };
-      const barKeys = new Set(['revenues', 'collection', 'landfill']);
-      const stackMap = { revenues: 'revenues', collection: 'expenses', landfill: 'expenses' };
+      const colorMap = {
+        revenues: '#2ecc71',
+        collection: '#e74c3c',
+        transshipment: '#f39c12',
+        sorting: '#9b59b6',
+        landfill: '#c0392b',
+        result: '#3498db',
+      };
+      const barKeys = new Set(['revenues', 'collection', 'transshipment', 'sorting', 'landfill']);
+      const stackMap = {
+        revenues: 'revenues',
+        collection: 'expenses',
+        transshipment: 'expenses',
+        sorting: 'expenses',
+        landfill: 'expenses',
+      };
 
       datasets = numericKeys.map((key) => {
         const color = colorMap[key] || palette[0];

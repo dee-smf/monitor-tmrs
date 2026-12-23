@@ -3,7 +3,7 @@ import { labelForKey } from './fieldLabels.js';
 import { TablePresenter } from '../../adapters/presenters/TablePresenter.js';
 
 const COLUMN_ORDER_DEFAULT = ['period', 'revenues', 'expenses', 'result'];
-const COLUMN_ORDER_DETAIL = ['period', 'revenues', 'collection', 'landfill', 'result'];
+const COLUMN_ORDER_DETAIL = ['period', 'revenues', 'collection', 'transshipment', 'sorting', 'landfill', 'result'];
 
 const STYLES = {
     wrapper: 'overflow-x-auto border border-outline-variant rounded-lg',

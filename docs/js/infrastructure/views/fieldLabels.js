@@ -4,6 +4,8 @@ const FIELD_LABELS = {
   revenues: 'Receitas',
   result: 'Resultado',
   collection: 'Coleta',
+  transshipment: 'Transbordo',
+  sorting: 'Triagem',
   landfill: 'Aterro',
 };
 

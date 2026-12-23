@@ -13,7 +13,11 @@ export class JsonTimeSeriesRepository extends TimeSeriesRepositoryInterface {
     const raw = await response.json();
     const rows = raw.map(row => ({
       ...row,
-      expenses: (row.collection ?? 0) + (row.landfill ?? 0),
+      expenses:
+        (row.collection ?? 0) +
+        (row.transshipment ?? 0) +
+        (row.sorting ?? 0) +
+        (row.landfill ?? 0),
     }));
     this._cache = new TimeSeries(rows);
     return this._cache;
