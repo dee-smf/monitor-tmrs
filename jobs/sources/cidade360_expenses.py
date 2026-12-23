@@ -35,7 +35,8 @@ class Cidade360ExpensesDataSource(BalanceEntriesDataSource):
     """Monthly expenses from Cidade360.
 
     Filters raw records whose ``descricao`` column is in
-    :attr:`COLLECTION_ACTIVITIES` or :attr:`LANDFILL_ACTIVITIES`
+    :attr:`COLLECTION_ACTIVITIES`, :attr:`TRANSSHIPMENT_ACTIVITIES`,
+    :attr:`SORTING_ACTIVITIES` or :attr:`LANDFILL_ACTIVITIES`
     and aggregates monthly totals per subcategory.
 
     Attributes
@@ -46,6 +47,10 @@ class Cidade360ExpensesDataSource(BalanceEntriesDataSource):
         Cidade360 download URL pattern.
     COLLECTION_ACTIVITIES : list[str]
         Activity descriptions for waste collection.
+    TRANSSHIPMENT_ACTIVITIES : list[str]
+        Activity descriptions for waste transshipment.
+    SORTING_ACTIVITIES : list[str]
+        Activity descriptions for waste sorting.
     LANDFILL_ACTIVITIES : list[str]
         Activity descriptions for sanitary landfill.
     """
@@ -55,6 +60,15 @@ class Cidade360ExpensesDataSource(BalanceEntriesDataSource):
     COLLECTION_ACTIVITIES: list[str] = [
         'Manutenção dos Serviços de Coleta de Resíduos',
         'Manutenção e Aperfeiçoamento dos Serviços de Coleta de Resíduos Sólidos',
+        'Manutenção dos Serviços de Coleta Seletiva',
+    ]
+    TRANSSHIPMENT_ACTIVITIES: list[str] = [
+        'Recuperação do Transbordo Municipal',
+        'Aperfeiçoamento e Manutenção do Transbordo Municipal',
+    ]
+    SORTING_ACTIVITIES: list[str] = [
+        'Construção e manutenção da Unidade de Triagem de Lixo',
+        'Aperfeiçoamento e manutenção da Central Municipal de Triagem de Lixo',
     ]
     LANDFILL_ACTIVITIES: list[str] = [
         'Serviços de Aterro Sanitário',
@@ -112,5 +126,13 @@ class Cidade360ExpensesDataSource(BalanceEntriesDataSource):
 
     def transform(self, raw: DataFrame) -> DataFrame:
         collection: DataFrame = self._build_category(raw, self.COLLECTION_ACTIVITIES, 'collection')
+        transshipment: DataFrame = self._build_category(raw, self.TRANSSHIPMENT_ACTIVITIES, 'transshipment')
+        sorting: DataFrame = self._build_category(raw, self.SORTING_ACTIVITIES, 'sorting')
         landfill: DataFrame = self._build_category(raw, self.LANDFILL_ACTIVITIES, 'landfill')
-        return collection.merge(landfill, on='period', how='outer').fillna(0)
+        return (
+            collection
+            .merge(transshipment, on='period', how='outer')
+            .merge(sorting, on='period', how='outer')
+            .merge(landfill, on='period', how='outer')
+            .fillna(0)
+        )
